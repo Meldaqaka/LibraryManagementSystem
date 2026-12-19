@@ -19,6 +19,13 @@ void shtoLiber() {
     cin >> l.id;
     cin.ignore();
 
+    for (int i = 0; i < librat.size(); i++) {
+        if (librat[i].id == l.id) {
+            cout << "Ky ID ekziston! Provo nje ID tjeter.\n";
+            return;
+        }
+    }
+
     cout << "Titulli: ";
     getline(cin, l.titulli);
 
