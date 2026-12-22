@@ -4,10 +4,14 @@
 
 -The project is divided among four team members to ensure collaborative development and equal participation.
 
--Team Member	Responsibilities
+-Team Member Responsibilities
+
 -Erdet Guri	Implementing file storage and loading functionality for books.
+
 -Melda Qaka	Implementing input validation and error handling.
+
 -Rina Qevani	Developing the functionality for editing book information.
+
 -Yll Hadergjonaj	Implementing library statistics and book availability information.
 
 -Each team member is responsible for developing their assigned functionality using an individual Git branch. 
