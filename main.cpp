@@ -140,5 +140,6 @@ int main() {
 
     } while (zgjedhja != 0);
 
+    cout << "yes" ;
     return 0;
 }
