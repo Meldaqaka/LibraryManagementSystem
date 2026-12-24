@@ -2,6 +2,7 @@
 #include <vector>
 #include <string>
 #include <iomanip>
+#include <limits>
 using namespace std;
 
 struct Libri {
@@ -12,12 +13,27 @@ struct Libri {
 };
 
 vector<Libri> librat;
+bool lexoNumer(int& numer, const string& mesazhi) {
+    cout << mesazhi;
+
+    if (!(cin >> numer)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+        cout << "Input i pavlefshem! Shkruaj nje numer.\n";
+        return false;
+    }
+
+    return true;
+}
 
 void shtoLiber() {
     Libri l;
-    cout << "ID: ";
-    cin >> l.id;
-    cin.ignore();
+if (!lexoNumer(l.id, "ID: ")) {
+    return;
+}
+
+cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
     for (int i = 0; i < librat.size(); i++) {
         if (librat[i].id == l.id) {
@@ -67,8 +83,9 @@ void shfaqLibrat() {
 
 void kerkoLiber() {
     int id;
-    cout << "Shkruaj ID: ";
-    cin >> id;
+    if (!lexoNumer(id, "Shkruaj ID: ")) {
+    return;
+}
 
     for (const auto& l : librat) {
         if (l.id == id) {
@@ -81,8 +98,9 @@ void kerkoLiber() {
 
 void huazoLiber() {
     int id;
-    cout << "Shkruaj ID e librit: ";
-    cin >> id;
+if (!lexoNumer(id, "Shkruaj ID e librit: ")) {
+    return;
+}
 
     for (auto& l : librat) {
         if (l.id == id) {
@@ -100,8 +118,9 @@ void huazoLiber() {
 
 void ktheLiber() {
     int id;
-    cout << "Shkruaj ID e librit: ";
-    cin >> id;
+    if (!lexoNumer(id, "Shkruaj ID e librit: ")) {
+    return;
+}
 
     for (auto& l : librat) {
         if (l.id == id) {
@@ -119,8 +138,9 @@ void ktheLiber() {
 
 void fshijLiber() {
     int id;
-    cout << "Shkruaj ID e librit: ";
-    cin >> id;
+    if (!lexoNumer(id, "Shkruaj ID e librit: ")) {
+    return;
+}
 
     for (int i = 0; i < librat.size(); i++) {
         if (librat[i].id == id) {
@@ -133,7 +153,8 @@ void fshijLiber() {
 }
 
 int main() {
-    int zgjedhja;
+    int zgjedhja = -1;
+   
 
     do {
        cout << "\n====================================\n";
@@ -148,8 +169,10 @@ cout << "  [6] Fshij liber\n";
 cout << "------------------------------------\n";
 cout << "  [0] Dil nga programi\n";
 cout << "====================================\n";
-cout << "Zgjedhja: ";
-cin >> zgjedhja;
+if (!lexoNumer(zgjedhja, "Zgjedhja: ")) {
+    zgjedhja = -1;
+    continue;
+}
 
         switch (zgjedhja) {
             case 1: shtoLiber(); break;
