@@ -1,7 +1,7 @@
-
 #include <iostream>
 #include <vector>
 #include <string>
+#include <iomanip>
 using namespace std;
 
 struct Libri {
@@ -37,12 +37,32 @@ void shtoLiber() {
 }
 
 void shfaqLibrat() {
-    for (const auto& l : librat) {
-        cout << l.id << " - " << l.titulli
-             << " - " << l.autori
-             << (l.iHuazuar ? " (I huazuar)" : " (Ne dispozicion)")
-             << "\n";
+    if (librat.empty()) {
+        cout << "Nuk ka libra ne biblioteke!\n";
+        return;
     }
+
+    cout << "\n--- LISTA E LIBRAVE ---\n\n";
+
+    cout << left
+         << setw(6) << "ID"
+         << setw(25) << "Titulli"
+         << setw(25) << "Autori"
+         << "Statusi\n";
+
+    cout << string(75, '-') << endl;
+
+    for (const auto& l : librat) {
+        cout << left
+             << setw(6) << l.id
+             << setw(25) << l.titulli
+             << setw(25) << l.autori
+             << (l.iHuazuar ? "I huazuar" : "Ne dispozicion")
+             << endl;
+    }
+
+    cout << string(75, '-') << endl;
+    cout << "Gjithsej libra: " << librat.size() << endl;
 }
 
 void kerkoLiber() {
@@ -116,16 +136,20 @@ int main() {
     int zgjedhja;
 
     do {
-        cout << "\n--- SISTEMI I BIBLIOTEKES ---\n";
-        cout << "1. Shto liber\n";
-        cout << "2. Shfaq librat\n";
-        cout << "3. Kerko liber\n";
-        cout << "4. Huazo liber\n";
-        cout << "5. Kthe liber\n";
-        cout << "6. Fshij liber\n";
-        cout << "0. Dil\n";
-        cout << "Zgjedhja: ";
-        cin >> zgjedhja;
+       cout << "\n====================================\n";
+cout << "       SISTEMI I BIBLIOTEKES\n";
+cout << "====================================\n";
+cout << "  [1] Shto liber\n";
+cout << "  [2] Shfaq librat\n";
+cout << "  [3] Kerko liber\n";
+cout << "  [4] Huazo liber\n";
+cout << "  [5] Kthe liber\n";
+cout << "  [6] Fshij liber\n";
+cout << "------------------------------------\n";
+cout << "  [0] Dil nga programi\n";
+cout << "====================================\n";
+cout << "Zgjedhja: ";
+cin >> zgjedhja;
 
         switch (zgjedhja) {
             case 1: shtoLiber(); break;
@@ -140,6 +164,6 @@ int main() {
 
     } while (zgjedhja != 0);
 
-    cout << "yes" ;
+    
     return 0;
 }
